@@ -38,7 +38,11 @@ export function buildMediaMap(raw) {
 }
 
 export async function cmsRequest(path, options = {}) {
-  const baseUrl = (import.meta.env.VITE_CMS_BASE_URL || DEFAULT_BASE_URL).replace(/\/$/, '')
+  const configuredBaseUrl = (import.meta.env.VITE_CMS_BASE_URL || '').trim()
+  const baseUrl = (import.meta.env.PROD
+    ? (configuredBaseUrl && !configuredBaseUrl.startsWith('/cms') ? configuredBaseUrl : '/api/cms')
+    : (configuredBaseUrl || DEFAULT_BASE_URL)
+  ).replace(/\/$/, '')
   const endpoint = `${baseUrl}/${String(path).replace(/^\/+/, '')}`
   const headers = {
     Accept: 'application/json',
